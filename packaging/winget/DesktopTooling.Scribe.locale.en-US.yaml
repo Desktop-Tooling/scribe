@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+
+PackageIdentifier: DesktopTooling.Scribe
+PackageVersion: 0.2.0
+PackageLocale: en-US
+Publisher: Desktop-Tooling
+PublisherUrl: https://github.com/Desktop-Tooling
+PublisherSupportUrl: https://github.com/Desktop-Tooling/scribe/issues
+Author: Ryan Johnson
+PackageName: Scribe
+PackageUrl: https://desktop-tooling.github.io/scribe/
+License: AGPL-3.0-or-later
+LicenseUrl: https://github.com/Desktop-Tooling/scribe/blob/main/LICENSE
+ShortDescription: Technical writing workbench for static site repositories
+Description: >-
+  Scribe is a desktop writing environment and native Dlang CLI for Markdown,
+  AsciiDoc, CentrMark, Org-mode, ReStructuredText, Textile, and WikiText static
+  site repositories with live responsive preview and zero-terminal Git publishing.
+Moniker: scribe
+Tags:
+  - markdown
+  - asciidoc
+  - static-site
+  - documentation
+  - writing
+  - editor
+  - dlang
+  - tauri
+ReleaseNotesUrl: https://github.com/Desktop-Tooling/scribe/releases/tag/v0.2.0
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

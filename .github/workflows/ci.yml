@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  d-engine:
+    name: D Engine & CLI (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+
+      - name: Run core unit tests
+        shell: bash
+        run: dub test :core --compiler="$DC"
+
+      - name: Build native Scribe CLI (release)
+        shell: bash
+        run: dub build --compiler="$DC" --build=release
+
+      - name: Smoke test native CLI
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            ./bin/scribe.exe doctor --json
+            ./bin/scribe.exe detect . --json
+            ./bin/scribe.exe parse-url https://github.com/Desktop-Tooling/scribe --json
+          else
+            ./bin/scribe doctor --json
+            ./bin/scribe detect . --json
+            ./bin/scribe parse-url https://github.com/Desktop-Tooling/scribe --json
+          fi
+
+  desktop-check:
+    name: Desktop SolidJS 2.0 & Tauri Check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/desktop/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: apps/desktop/pnpm-lock.yaml
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+
+      - name: Install & build SolidJS 2.0 + solid-ui frontend
+        working-directory: apps/desktop
+        shell: bash
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Check Tauri Rust crate
+        working-directory: apps/desktop/src-tauri
+        shell: bash
+        run: cargo check
