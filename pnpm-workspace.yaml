@@ -2,7 +2,4 @@
   - "."
   - "site"
 allowBuilds:
-  electron: true
   esbuild: true
-  electron-builder: true
-  electron-winstaller: true

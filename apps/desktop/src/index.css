@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+  --font-display: "Pinyon Script", cursive;
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  :root,
+  .theme-dark {
+    --background: 222 47% 5%;
+    --foreground: 213 31% 92%;
+    --card: 222 44% 8%;
+    --card-foreground: 213 31% 92%;
+    --popover: 222 45% 9%;
+    --popover-foreground: 213 31% 92%;
+    --primary: 234 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 39% 12%;
+    --secondary-foreground: 213 31% 91%;
+    --muted: 222 35% 13%;
+    --muted-foreground: 215 20% 64%;
+    --accent: 225 38% 16%;
+    --accent-foreground: 213 31% 94%;
+    --destructive: 0 68% 45%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 30% 17%;
+    --input: 222 30% 18%;
+    --ring: 234 85% 65%;
+    --radius: 0.75rem;
+    color-scheme: dark;
+  }
+
+  .theme-light {
+    --background: 210 25% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 234 75% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 28% 93%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 214 32% 90%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 78% 54%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 24% 86%;
+    --input: 214 24% 86%;
+    --ring: 234 75% 54%;
+    color-scheme: light;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Scribe",
+  "version": "0.2.0",
+  "identifier": "io.github.desktop-tooling.scribe",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Scribe — Write. Publish. Done.",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 680,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' http://localhost:* http://127.0.0.1:* data: blob:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Desktop-Tooling",
+    "category": "DeveloperTool",
+    "shortDescription": "Technical writing workbench for static site repositories",
+    "longDescription": "Edit Markdown, AsciiDoc, CentrMark, Org-mode, ReStructuredText, Textile, and WikiText static-site repositories with a native Dlang backend, live responsive preview simulation, and zero-terminal Git publishing.",
+    "copyright": "Copyright (c) Desktop-Tooling contributors",
+    "licenseFile": "../../../LICENSE",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "resources": {
+      "resources/bin/": "bin/",
+      "resources/profiles/": "profiles/"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "both",
+        "installerHooks": "installer/nsis-hooks.nsh"
+      },
+      "wix": {
+        "language": "en-US"
+      }
+    }
+  }
+}

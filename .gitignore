@@ -5,56 +5,103 @@
 # Exclude everything by default
 *
 
-# Allow directories but don't track contents by default
-!*/
+# Root metadata & configuration
+!/.gitignore
+!/.editorconfig
+!/.gitattributes
+!/LICENSE
+!/PROGRESS.md
+!/README.md
+!/SCRIBE_SPEC.md
+!/antora-playbook.yml
+!/dprint.jsonc
+!/dub.sdl
+!/dub.selections.json
+!/help.sdl
+!/package.json
+!/pnpm-lock.yaml
+!/pnpm-workspace.yaml
+!/scribe.code-workspace
 
-# --- Root Configuration Files ---
-!.gitignore
-!.npmrc
-!.github/
-!LICENSE
-!PROGRESS.md
-!README.md
-!SCRIBE_SPEC.md
-!antora-playbook.yml
-!dprint.jsonc
-!index.html
-!package.json
-!pnpm-lock.yaml
-!pnpm-workspace.yaml
-!postcss.config.js
-!scribe.code-workspace
-!tailwind.config.js
-!tsconfig.json
-!vite.config.ts
+# CI & GitHub config
+!/.github/
+!/.github/**
 
-# --- Source & Asset Directories ---
-!electron/**
-!profiles/**
-!src/**
-!docs/**
-!site/**
+# Native Dlang engine & libraries
+!/source/
+!/source/**
+!/libs/
+!/libs/**
+!/profiles/
+!/profiles/**
+!/scripts/
+!/scripts/**
+!/packaging/
+!/packaging/**
 
-# --- Nested Directory Exclusions ---
-# site/ is a sub-project with its own build artifacts
+# Tauri v2 + SolidJS 2.0 + solid-ui desktop app
+!/apps/
+!/apps/desktop/
+!/apps/desktop/index.html
+!/apps/desktop/package.json
+!/apps/desktop/pnpm-lock.yaml
+!/apps/desktop/pnpm-workspace.yaml
+!/apps/desktop/tsconfig.json
+!/apps/desktop/vite.config.ts
+!/apps/desktop/src/
+!/apps/desktop/src/**
+!/apps/desktop/src-tauri/
+!/apps/desktop/src-tauri/Cargo.toml
+!/apps/desktop/src-tauri/Cargo.lock
+!/apps/desktop/src-tauri/build.rs
+!/apps/desktop/src-tauri/tauri.conf.json
+!/apps/desktop/src-tauri/capabilities/
+!/apps/desktop/src-tauri/capabilities/**
+!/apps/desktop/src-tauri/icons/
+!/apps/desktop/src-tauri/icons/**
+!/apps/desktop/src-tauri/installer/
+!/apps/desktop/src-tauri/installer/**
+!/apps/desktop/src-tauri/src/
+!/apps/desktop/src-tauri/src/**
+
+# Documentation & GitHub Pages marketing site
+!/docs/
+!/docs/**
+!/site/
+!/site/**
+
+# Never track build outputs, dependencies, or machine-local files
+bin/
+.dub/
+node_modules/
+dist/
+dist-electron/
+dist-package/
+target/
 site/node_modules/
 site/dist/
-
-# --- Always Excluded ---
+apps/desktop/node_modules/
+apps/desktop/dist/
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/resources/
+apps/desktop/src-tauri/gen/
+**/*.obj
+**/*.o
+**/*.exe
+**/*.pdb
+**/*.lib
+**/*.exp
+**/*.dll
 **/.DS_Store
 **/Thumbs.db
 **/desktop.ini
 **/*.log
 **/*.local
-**/node_modules/
-**/dist/
-**/dist-electron/
-**/dist-package/
+**/*.local.ps1
 **/.cache/
 **/.temp/
-
-!/.github/
-!/.github/workflows/
-!/.github/workflows/encoding-guard.yml
-!/.editorconfig
-!/.gitattributes
+MEMORIES.md
+machine.md
+harness.md
+.env
+.env.*
