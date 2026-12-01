@@ -1,0 +1,20 @@
+= 2026-12-01 — Dlang Core Engine, Tauri v2, SolidJS 2.0 & WinGet CI
+:description: Migration from Electron to a native Dlang (LDC2 + tgc) engine with a Tauri v2 + SolidJS 2.0 + solid-ui desktop workbench and automated WinGet releases.
+
+== Why Tauri + SolidJS 2.0 + Dlang (instead of dew/dui)
+
+We evaluated migrating Scribe's UI directly to `dlang-supplemental/dew` + `dui`.
+While `dew` and `dui` excel at GPU-accelerated Vello/wgpu retained-mode interfaces, Scribe's core writing workflow requires:
+
+* An embedded WebView / `<iframe>` capable of rendering live static-site dev server previews (Hugo, Antora, Astro, MkDocs, Jekyll) inside a 320px–2560px responsive viewport simulator.
+* Full multi-line rich text editing with selection wrapping, clipboard, undo/redo, and IME support.
+* Cross-platform desktop packaging including macOS arm64.
+
+Combining a **native Dlang core engine** (`ldc2` + `tgc` + `prohelp`) with a **Tauri v2 + SolidJS 2.0 + solid-ui** shell delivers native performance, zero Electron overhead, and first-class WebView rendering.
+
+== What changed
+
+* **Repository transfer:** Moved to `Desktop-Tooling/scribe` to align with desktop tooling apps and inherit org-level `WINGET_TOKEN` CI publishing.
+* **Native Dlang engine (`libs/core`, `source/app.d`):** Implemented SDL profile loading, SSG detection, safe file tree and read/write, Git/GitHub/GitLab CLI workflows, tool probing/winget installation, sample repo generation, and instant built-in HTML preview rendering with `tgc` (`Tgc_default`) and `prohelp` (`help.sdl`).
+* **Tauri v2 + SolidJS 2.0 + solid-ui (`apps/desktop`):** Migrated the 3-pane workbench to `solid-js` 2.0, `@solidjs/web` 2.0, `@kobalte/core` 2.0, Tailwind v4, self-hosted Fontsource fonts, and feature-detected WebMCP (`document.modelContext`).
+* **Installers & WinGet CI:** Added Tauri NSIS (`.exe` with OpenShellOrg CLI shim) and WiX (`.msi`) Windows installers, multi-platform desktop release matrix, and automated `DesktopTooling.Scribe` WinGet submission.

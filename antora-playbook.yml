@@ -1,7 +1,7 @@
 site:
   title: Scribe
   # Published under /scribe/docs/ (GitHub Pages project site + Vite marketing at /scribe/)
-  url: https://amdphreak.github.io/scribe/docs
+  url: https://desktop-tooling.github.io/scribe/docs
   start_page: docs::index.adoc
 
 content:
