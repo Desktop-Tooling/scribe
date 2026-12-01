@@ -1,0 +1,178 @@
+command "scribe" {
+    title "Scribe"
+    summary "Native static-site content engine and CLI for Markdown, AsciiDoc, and CentrMark repos"
+    description "Detects static site generators (Hugo, Jekyll, MkDocs, Docusaurus, Astro, Starlight, Antora, VitePress, Eleventy, Next.js, CentrMark), scans content trees, manages Git/GitHub/GitLab authentication and publishing, provisions preview engines, and renders instant HTML previews."
+    homepage "https://desktop-tooling.github.io/scribe/"
+    docs "https://desktop-tooling.github.io/scribe/docs/"
+    issues "https://github.com/Desktop-Tooling/scribe/issues"
+
+    section "start" {
+        summary "Common commands to run first"
+        inline true
+        content "scribe <command> [options]"
+
+        example "Check installed Git, CLI, and preview engine tools" "scribe doctor --json"
+        example "Detect static site generator and content roots" "scribe detect ./my-site --json"
+        example "List editable content tree for a repository" "scribe tree ./my-site --json"
+        example "Create or open the built-in sample repository" "scribe sample --json"
+        example "Render a markup document to instant HTML preview" "scribe preview ./docs/index.adoc --json"
+    }
+
+    section "commands" {
+        summary "Subcommands"
+        inline true
+
+        section "doctor" {
+            summary "Probe installed toolchain and preview engines (git, gh, glab, winget, hugo, pandoc, antora, asciidoctor)"
+            content "scribe doctor [--json]"
+
+            dominance "high" {
+                option "--json" "Output structured JSON status"
+            }
+        }
+
+        section "profiles" {
+            summary "List configured VCS profiles from profiles/*.sdl"
+            content "scribe profiles [--dir <profiles-dir>] [--json]"
+
+            dominance "high" {
+                option "--dir" "Path to the profiles directory containing *.sdl files"
+                option "--json" "Output structured JSON profile list"
+            }
+        }
+
+        section "detect" {
+            summary "Detect static site generator type and content roots for a repository"
+            content "scribe detect <repo-dir> [--json]"
+
+            dominance "high" {
+                option "--json" "Output structured JSON SSG info"
+            }
+        }
+
+        section "tree" {
+            summary "Build a content-aware file tree for a repository"
+            content "scribe tree <repo-dir> [--roots <comma-separated>] [--json]"
+
+            dominance "high" {
+                option "--roots" "Comma-separated content root paths"
+                option "--json" "Output structured JSON file tree"
+            }
+        }
+
+        section "read" {
+            summary "Read a repository file safely as UTF-8 text"
+            content "scribe read <repo-dir> <rel-path> [--json]"
+
+            dominance "high" {
+                option "--json" "Output JSON with path and UTF-8 content"
+            }
+        }
+
+        section "write" {
+            summary "Write UTF-8 text from stdin or --content to a file inside a repository"
+            content "scribe write <repo-dir> <rel-path> [--content <text>] [--json]"
+
+            dominance "high" {
+                option "--content" "Text content to write (reads stdin if omitted)"
+                option "--json" "Output JSON write confirmation"
+            }
+        }
+
+        section "preview" {
+            summary "Render Markdown, AsciiDoc, CentrMark, Org, RST, Textile, or WikiText to HTML"
+            content "scribe preview <file-path> [--format <ext>] [--stdin] [--theme <dark|light>] [--json]"
+
+            dominance "high" {
+                option "--format" "Override markup format (md, adoc, cmk, org, rst, textile, wiki)"
+                option "--stdin" "Read document text from stdin instead of disk"
+                option "--theme" "Preview theme styling (dark or light)"
+                option "--json" "Output JSON containing rendered HTML and engine metadata"
+            }
+        }
+
+        section "parse-url" {
+            summary "Parse a repository URL or owner/repo shorthand"
+            content "scribe parse-url <url> [--json]"
+
+            dominance "high" {
+                option "--json" "Output structured JSON repository descriptor"
+            }
+        }
+
+        section "clone" {
+            summary "Clone or open a remote Git repository into a local workspace"
+            content "scribe clone <url> [--into <dir>] [--json]"
+
+            dominance "high" {
+                option "--into" "Target parent directory for cloned repositories"
+                option "--json" "Output structured JSON clone result"
+            }
+        }
+
+        section "status" {
+            summary "Check Git working tree status and active branch for a repository"
+            content "scribe status <repo-dir> [--json]"
+
+            dominance "high" {
+                option "--json" "Output structured JSON Git status"
+            }
+        }
+
+        section "publish" {
+            summary "Stage all changes, commit, and push to the remote repository"
+            content "scribe publish <repo-dir> --message <msg> [--json]"
+
+            dominance "high" {
+                option "--message" "Commit message for published changes"
+                option "--json" "Output structured JSON publish result"
+            }
+        }
+
+        section "auth" {
+            summary "Check, log in, or log out of VCS provider authentication"
+            content "scribe auth <check|login|logout> <provider-id> [--json]"
+
+            dominance "high" {
+                option "--json" "Output structured JSON authentication status"
+            }
+        }
+
+        section "sample" {
+            summary "Create or locate the Scribe sample repository for testing and exploration"
+            content "scribe sample [--dir <parent-dir>] [--json]"
+
+            dominance "high" {
+                option "--dir" "Parent directory where sample-content will be created"
+                option "--json" "Output structured JSON with sample repo path"
+            }
+        }
+
+        section "tool-path" {
+            summary "Locate the executable path for a CLI tool on PATH"
+            content "scribe tool-path <command> [--json]"
+
+            dominance "high" {
+                option "--json" "Output JSON with resolved executable path"
+            }
+        }
+
+        section "install-tool" {
+            summary "Install a supported dependency or preview engine via winget"
+            content "scribe install-tool <winget-id> [--json]"
+
+            dominance "high" {
+                option "--json" "Output structured JSON installation result"
+            }
+        }
+
+        section "write-nav" {
+            summary "Generate and update navigation configuration for supported SSGs (MkDocs)"
+            content "scribe write-nav <repo-dir> [--json]"
+
+            dominance "high" {
+                option "--json" "Output structured JSON result"
+            }
+        }
+    }
+}

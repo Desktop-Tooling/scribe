@@ -1,0 +1,18 @@
+name "scribe"
+description "Scribe — Native Dlang core engine and CLI for static site content editing"
+authors "Desktop-Tooling"
+copyright "Copyright © 2026, Desktop-Tooling contributors"
+license "AGPL-3.0-or-later"
+
+stringImportPaths "."
+targetType "executable"
+targetPath "bin"
+sourcePaths "source"
+
+dependency "scribe:core" version="*"
+dependency "prohelp" version="~>0.2.5"
+dependency "tgc" version="~>0.2.0"
+
+versions "Tgc_default"
+
+subPackage "./libs/core"

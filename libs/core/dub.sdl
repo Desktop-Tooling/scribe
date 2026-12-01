@@ -1,0 +1,20 @@
+name "core"
+description "Scribe core library: SDL profiles, SSG detection, file tree, Git/VCS, tooling, and instant markup preview"
+authors "Desktop-Tooling"
+copyright "Copyright © 2026, Desktop-Tooling contributors"
+license "AGPL-3.0-or-later"
+
+targetType "library"
+sourcePaths "source"
+importPaths "source"
+
+dependency "tgc" version="~>0.2.0"
+
+configuration "library" {
+    targetType "library"
+}
+
+configuration "unittest" {
+    targetType "library"
+    versions "Tgc_default"
+}
