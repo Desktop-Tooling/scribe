@@ -41,7 +41,7 @@ jobs:
             os: linux
             allow_fail: true
           - triplet: macos-arm64
-            runs_on: macos-14
+            runs_on: macos-15
             os: macos
             allow_fail: false
 
@@ -138,15 +138,34 @@ jobs:
         shell: bash
         run: echo "tag=${{ inputs.tag || github.ref_name }}" >> "$GITHUB_OUTPUT"
 
+      - uses: actions/checkout@v7
+        with:
+          repository: dev-centr/app-essentials
+          ref: v0.1.0
+          path: .tools/app-essentials
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
       - uses: actions/download-artifact@v8
         with:
           pattern: release-*
           path: dist-assets
           merge-multiple: true
 
-      - name: Generate SHA256SUMS
-        working-directory: dist-assets
-        run: sha256sum * > SHA256SUMS.txt
+      - name: Emit latest.json and SHA256SUMS.txt
+        shell: bash
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          VER="${TAG#v}"
+          node .tools/app-essentials/scripts/emit-update-feed.mjs \
+            --app scribe \
+            --version "$VER" \
+            --repo Desktop-Tooling/scribe \
+            --tag "$TAG" \
+            --dir dist-assets \
+            --out dist-assets
 
       - uses: softprops/action-gh-release@v3
         with:

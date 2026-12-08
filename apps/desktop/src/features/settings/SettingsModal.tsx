@@ -6,6 +6,7 @@ import { Button, ThemeButton } from '../../components/ui/button';
 import { PreferenceToggle } from '../../components/ui/switch';
 import { Badge } from '../../components/ui/badge';
 import { scribeApi, type AuthStatus, type ToolStatus, type VcsProfile } from '../../lib/tauri';
+import { UpdatesDiagnosticsBox } from './UpdatesDiagnosticsBox';
 
 export function SettingsModal(props: {
   open: boolean;
@@ -46,6 +47,12 @@ export function SettingsModal(props: {
                   General
                 </Tabs.Trigger>
                 <Tabs.Trigger
+                  value="updates"
+                  class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:bg-accent data-[selected]:bg-primary/15 data-[selected]:text-primary cursor-pointer"
+                >
+                  Updates &amp; Diagnostics
+                </Tabs.Trigger>
+                <Tabs.Trigger
                   value="profiles"
                   class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:bg-accent data-[selected]:bg-primary/15 data-[selected]:text-primary cursor-pointer"
                 >
@@ -60,6 +67,10 @@ export function SettingsModal(props: {
               </Tabs.List>
 
               <div class="flex-1 p-6 overflow-y-auto">
+                <Tabs.Content value="updates" class="space-y-4 outline-none">
+                  <UpdatesDiagnosticsBox />
+                </Tabs.Content>
+
                 <Tabs.Content value="general" class="space-y-6 outline-none">
                   <div>
                     <div class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2.5">
