@@ -10,7 +10,7 @@ targetPath "bin"
 sourcePaths "source"
 
 dependency "scribe:core" version="*"
-dependency "prohelp" version="~>0.2.5"
+dependency "prohelp" version="~>0.4.1"
 dependency "tgc" version="~>0.2.0"
 
 versions "Tgc_default"
