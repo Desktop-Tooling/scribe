@@ -56,7 +56,7 @@ Scribe is a fast, approachable technical writing workbench for editing static si
 * **Multi-Format Authoring**: Context-aware formatting toolbar for Markdown, AsciiDoc, CentrMark, Org-mode, ReStructuredText, Textile, and WikiText.
 * **Responsive Live Preview**: Instant native Dlang HTML preview plus SSG dev-server preview across a 320px–2560px viewport simulator, paired with an educational **Install Preview Engines** onboarding flow.
 * **Zero-Terminal Publishing**: Auto-detects Hugo, Jekyll, MkDocs, Docusaurus, Astro, Starlight, Antora, VitePress, Eleventy, Next.js, and CentrMark repos; saves locally and commits/pushes to GitHub or GitLab.
-* **Dual Desktop + CLI**: Ships both the desktop installer and the standalone `scribe` CLI (`scribe ?` for progressive help).
+* **Dual Desktop + CLI**: Ships both the desktop installer and the standalone `scribe` CLI (`scribe --help` for progressive help).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -93,7 +93,7 @@ pnpm tauri build
 
 ```powershell
 # Progressive help (via prohelp)
-scribe ?
+scribe --help
 
 # Inspect installed Git, CLI, and preview engine tools
 scribe doctor --json
